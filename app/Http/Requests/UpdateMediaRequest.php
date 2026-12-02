@@ -28,7 +28,6 @@ class UpdateMediaRequest extends FormRequest
             'synopsis' => ['sometimes', 'required', 'string', 'max:5000'],
             'release_year' => ['sometimes', 'required', 'integer', 'between:1900,2100'],
             'cover_url' => ['sometimes', 'nullable', 'url', 'max:2048'],
-            'cover_image' => ['sometimes', 'nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 }
