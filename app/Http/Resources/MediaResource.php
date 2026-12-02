@@ -19,7 +19,10 @@ class MediaResource extends JsonResource
             'genre' => $this->genre,
             'synopsis' => $this->synopsis,
             'release_year' => $this->release_year,
-            'cover_url' => $this->cover_url,
+            'cover_path' => $this->cover_path,
+            'cover_url' => $this->cover_path
+                ? rtrim($request->getSchemeAndHttpHost(), '/').'/storage/'.ltrim($this->cover_path, '/')
+                : $this->cover_url,
             'users' => UserResource::collection($this->whenLoaded('users')),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,

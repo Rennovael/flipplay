@@ -17,6 +17,7 @@ class Media extends Model
         'synopsis',
         'release_year',
         'cover_url',
+        'cover_path',
     ];
 
     protected function casts(): array
